@@ -1,0 +1,483 @@
+/* ===================================
+   POLLS SECTION STYLES
+   =================================== */
+
+.polls-section {
+  background-color: var(--bg-secondary);
+}
+
+/* Poll Navigation */
+.poll-navigation {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
+.poll-nav-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-6);
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  border: 2px solid transparent;
+  border-radius: var(--radius-xl);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  font-size: var(--font-size-base);
+}
+
+.poll-nav-btn:hover {
+  background-color: var(--highlight-color);
+  color: var(--white);
+  border-color: var(--highlight-color);
+  transform: translateY(-2px);
+}
+
+.poll-nav-btn.active {
+  background-color: var(--highlight-color);
+  color: var(--white);
+  border-color: var(--highlight-color);
+}
+
+.poll-icon {
+  font-size: var(--font-size-lg);
+}
+
+@media (max-width: 640px) {
+  .poll-navigation {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .poll-nav-btn {
+    width: 100%;
+    max-width: 280px;
+    justify-content: center;
+  }
+}
+
+/* Reset Timer */
+.reset-timer {
+  display: flex;
+  justify-content: center;
+  margin-bottom: var(--space-12);
+}
+
+.timer-info {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  background-color: var(--bg-card);
+  padding: var(--space-4) var(--space-6);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  border: 2px solid var(--highlight-color);
+}
+
+.timer-icon {
+  font-size: var(--font-size-xl);
+}
+
+.timer-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.timer-label {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  font-weight: var(--font-weight-medium);
+}
+
+.timer-value {
+  font-size: var(--font-size-lg);
+  color: var(--highlight-color);
+  font-weight: var(--font-weight-bold);
+  font-family: var(--font-family-mono);
+}
+
+/* Poll Container */
+.poll-container {
+  margin-bottom: var(--space-12);
+}
+
+.poll-header {
+  text-align: center;
+  margin-bottom: var(--space-8);
+  background-color: var(--bg-card);
+  padding: var(--space-8);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+}
+
+.poll-header h3 {
+  color: var(--text-primary);
+  margin-bottom: var(--space-3);
+  font-size: var(--font-size-2xl);
+}
+
+.poll-header p {
+  color: var(--text-secondary);
+  margin-bottom: var(--space-4);
+  font-size: var(--font-size-lg);
+}
+
+.poll-stats {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-6);
+  flex-wrap: wrap;
+}
+
+.total-votes {
+  color: var(--text-primary);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-base);
+}
+
+.user-vote-status {
+  color: var(--success-color);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-base);
+}
+
+/* Teams Grid */
+.teams-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: var(--space-6);
+  margin-bottom: var(--space-8);
+}
+
+@media (max-width: 640px) {
+  .teams-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.team-card {
+  background-color: var(--bg-card);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  padding: var(--space-6);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  border: 2px solid transparent;
+  position: relative;
+  overflow: hidden;
+}
+
+.team-card:hover {
+  box-shadow: var(--shadow-xl);
+  border-color: var(--highlight-color);
+}
+
+.team-card.voted {
+  border-color: var(--success-color);
+  background-color: rgba(39, 174, 96, 0.05);
+}
+
+.team-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(233, 69, 96, 0.1), transparent);
+  transition: left var(--transition-slow);
+}
+
+.team-card:hover::before {
+  left: 100%;
+}
+
+/* Team Header */
+.team-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.team-logo {
+  flex-shrink: 0;
+}
+
+.team-logo img {
+  width: 60px;
+  height: 60px;
+  border-radius: var(--radius-lg);
+  object-fit: cover;
+  border: 2px solid var(--highlight-color);
+}
+
+.team-info h4 {
+  color: var(--text-primary);
+  margin-bottom: var(--space-2);
+  font-size: var(--font-size-lg);
+}
+
+.team-description {
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
+  margin: 0;
+}
+
+/* Team Stats */
+.team-stats {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--space-4);
+  padding: var(--space-3);
+  background-color: var(--bg-secondary);
+  border-radius: var(--radius-md);
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.stat-label {
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+  font-weight: var(--font-weight-medium);
+}
+
+.stat-value {
+  font-size: var(--font-size-sm);
+  color: var(--text-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Vote Section */
+.vote-section {
+  margin-bottom: var(--space-4);
+}
+
+.vote-bar {
+  width: 100%;
+  height: 8px;
+  background-color: var(--bg-secondary);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  margin-bottom: var(--space-2);
+}
+
+.vote-progress {
+  height: 100%;
+  background: linear-gradient(90deg, var(--highlight-color), var(--accent-color));
+  border-radius: var(--radius-full);
+  transition: width var(--transition-normal);
+}
+
+.vote-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.vote-count {
+  color: var(--text-primary);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-sm);
+}
+
+.vote-percentage {
+  color: var(--highlight-color);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-sm);
+}
+
+/* Vote Action */
+.vote-action {
+  text-align: center;
+}
+
+.vote-btn {
+  background-color: var(--highlight-color);
+  color: var(--white);
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radius-md);
+  font-weight: var(--font-weight-semibold);
+  transition: all var(--transition-fast);
+  width: 100%;
+  border: none;
+  cursor: pointer;
+}
+
+.vote-btn:hover {
+  background-color: var(--accent-color);
+  transform: translateY(-2px);
+}
+
+/* Voted Indicator */
+.voted-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  background-color: rgba(39, 174, 96, 0.1);
+  color: var(--success-color);
+  border-radius: var(--radius-md);
+  font-weight: var(--font-weight-semibold);
+}
+
+.voted-icon {
+  font-size: var(--font-size-lg);
+}
+
+/* Poll Summary */
+.poll-summary {
+  background-color: var(--bg-card);
+  padding: var(--space-8);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+}
+
+.poll-summary h3 {
+  text-align: center;
+  color: var(--text-primary);
+  margin-bottom: var(--space-6);
+  font-size: var(--font-size-xl);
+}
+
+.results-chart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.result-item {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  gap: var(--space-4);
+  align-items: center;
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
+}
+
+.result-item:hover {
+  background-color: rgba(233, 69, 96, 0.1);
+}
+
+.result-rank {
+  font-weight: var(--font-weight-bold);
+  color: var(--highlight-color);
+  font-size: var(--font-size-lg);
+  min-width: 40px;
+}
+
+.result-team {
+  color: var(--text-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.result-votes {
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.result-percentage {
+  color: var(--highlight-color);
+  font-weight: var(--font-weight-bold);
+  min-width: 50px;
+  text-align: right;
+}
+
+/* ===================================
+   RESPONSIVE ADJUSTMENTS
+   =================================== */
+
+@media (max-width: 768px) {
+  .poll-header {
+    padding: var(--space-6);
+  }
+  
+  .poll-stats {
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  
+  .team-header {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .team-logo img {
+    width: 80px;
+    height: 80px;
+  }
+  
+  .team-stats {
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  
+  .stat-item {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+  
+  .result-item {
+    grid-template-columns: auto 1fr;
+    gap: var(--space-2);
+  }
+  
+  .result-votes,
+  .result-percentage {
+    grid-column: 2;
+    text-align: right;
+  }
+}
+
+/* ===================================
+   ACCESSIBILITY ENHANCEMENTS
+   =================================== */
+
+.team-card:focus {
+  outline: 2px solid var(--highlight-color);
+  outline-offset: 2px;
+}
+
+.poll-nav-btn:focus,
+.vote-btn:focus {
+  outline: 2px solid var(--highlight-color);
+  outline-offset: 2px;
+}
+
+@media (prefers-contrast: high) {
+  .team-card {
+    border: 1px solid var(--text-secondary);
+  }
+  
+  .vote-bar {
+    border: 1px solid var(--text-primary);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .team-card,
+  .vote-btn {
+    transition: none;
+  }
+  
+  .team-card:hover {
+    transform: none;
+  }
+  
+  .team-card::before {
+    display: none;
+  }
+}

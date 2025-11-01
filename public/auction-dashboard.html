@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Battle of Bytes Live Auction Dashboard - Real-time bidding platform">
+    <meta name="keywords" content="Battle of Bytes, auction, live bidding, programming, competition">
+    <meta name="author" content="Battle of Bytes Event Team">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Battle of Bytes Live Auction Dashboard">
+    <meta property="og:description" content="Real-time auction dashboard for the Battle of Bytes programming competition">
+    <meta property="og:type" content="website">
+    
+    <!-- Accessibility -->
+    <meta name="theme-color" content="#1a1a2e">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Inter+Display:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <title>Live Auction Dashboard - Battle of Bytes</title>
+    
+    <style>
+        :root {
+            --primary-color: #1a1a2e;
+            --secondary-color: #16213e;
+            --highlight-color: #e94560;
+            --accent-color: #f39c12;
+            --success-color: #10b981;
+            --white: #ffffff;
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.7);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--text-primary);
+            min-height: 100vh;
+        }
+
+        .auction-dashboard {
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .auction-header {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .auction-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .auction-header h1 {
+            margin: 0;
+            font-size: 1.5rem;
+            text-align: center;
+        }
+
+        .auction-status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: bold;
+            color: var(--success-color);
+        }
+
+        .status-indicator {
+            width: 8px;
+            height: 8px;
+            background: var(--success-color);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Dashboard Container */
+        .dashboard-container {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            min-height: calc(100vh - 80px);
+        }
+
+        /* Main Content */
+        .main-auction {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .current-player {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .player-card {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .player-placeholder {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, var(--highlight-color), var(--accent-color));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            border: 3px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .player-info h2 {
+            margin: 0 0 0.5rem 0;
+            font-size: 2rem;
+            color: white;
+        }
+
+        .player-role {
+            color: var(--accent-color);
+            font-size: 1.2rem;
+            margin: 0 0 1rem 0;
+            font-weight: 600;
+        }
+
+        .bid-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .current-bid, .timer, .bid-controls {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .bid-amount {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--success-color);
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .time-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--accent-color);
+            text-shadow: 0 0 20px rgba(243, 156, 18, 0.3);
+        }
+
+        .bid-buttons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .bid-btn {
+            background: rgba(233, 69, 96, 0.2);
+            color: white;
+            border: 2px solid var(--highlight-color);
+            padding: 1rem;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .bid-btn:hover {
+            background: var(--highlight-color);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(233, 69, 96, 0.3);
+        }
+
+        /* Sidebar */
+        .auction-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .sidebar-section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-section h3 {
+            margin: 0 0 1rem 0;
+            color: white;
+            font-size: 1.1rem;
+            text-align: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .dashboard-container {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-container {
+                padding: 1rem;
+            }
+            
+            .player-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .bid-section {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .coming-soon {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            margin: 2rem;
+        }
+
+        .coming-soon h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--highlight-color);
+        }
+
+        .coming-soon p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .feature-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="auction-dashboard">
+        <!-- Header -->
+        <header class="auction-header">
+            <div class="container">
+                <a href="/" class="back-btn">← Back to Main Site</a>
+                <h1>🔨 Live Auction Dashboard</h1>
+                <div class="auction-status">
+                    <span class="status-indicator"></span>
+                    COMING SOON
+                </div>
+            </div>
+        </header>
+
+        <!-- Coming Soon Content -->
+        <div class="coming-soon">
+            <div style="font-size: 5rem; margin-bottom: 2rem;">🚧</div>
+            <h2>Full Auction Dashboard Coming Soon!</h2>
+            <p>We're building an amazing live auction experience for the Battle of Bytes event.</p>
+            
+            <div class="feature-list">
+                <div class="feature-item">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Real-time Bidding</h3>
+                    <p>Live auction with instant bid updates and WebSocket connections</p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">👥</div>
+                    <h3>Player Profiles</h3>
+                    <p>Detailed participant information, skills, and experience</p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">📊</div>
+                    <h3>Live Analytics</h3>
+                    <p>Real-time statistics, bid history, and team performance</p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">🏆</div>
+                    <h3>Team Management</h3>
+                    <p>Complete team roster management and budget tracking</p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">📱</div>
+                    <h3>Mobile Responsive</h3>
+                    <p>Full auction experience on all devices</p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">🔔</div>
+                    <h3>Live Notifications</h3>
+                    <p>Instant alerts for bids, wins, and auction updates</p>
+                </div>
+            </div>
+            
+            <div style="margin-top: 3rem;">
+                <p style="font-size: 1rem; color: rgba(255,255,255,0.6);">
+                    Stay tuned for the complete auction platform launch!
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simple timer animation
+        const statusIndicator = document.querySelector('.status-indicator');
+        if (statusIndicator) {
+            setInterval(() => {
+                statusIndicator.style.opacity = statusIndicator.style.opacity === '0.5' ? '1' : '0.5';
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

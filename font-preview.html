@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Font Preview - Battle of Bytes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800;900&family=Montserrat:wght@300;400;500;600;700;800;900&family=Roboto:wght@300;400;500;700;900&family=Open+Sans:wght@300;400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800;900&family=Exo+2:wght@300;400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #111827, #581c87);
+            color: #f8fafc;
+            padding: 2rem;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .font-section {
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            border: 1px solid rgba(236, 72, 153, 0.2);
+        }
+        
+        .font-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #ec4899;
+            border-bottom: 2px solid rgba(236, 72, 153, 0.3);
+            padding-bottom: 0.5rem;
+        }
+        
+        .font-samples {
+            display: grid;
+            gap: 1.5rem;
+        }
+        
+        .sample {
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+            border-left: 4px solid #ec4899;
+        }
+        
+        .sample-label {
+            font-size: 0.875rem;
+            color: #cbd5e1;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        /* Font Families */
+        .inter { font-family: 'Inter', sans-serif; }
+        .poppins { font-family: 'Poppins', sans-serif; }
+        .montserrat { font-family: 'Montserrat', sans-serif; }
+        .roboto { font-family: 'Roboto', sans-serif; }
+        .open-sans { font-family: 'Open Sans', sans-serif; }
+        .orbitron { font-family: 'Orbitron', sans-serif; }
+        .exo { font-family: 'Exo 2', sans-serif; }
+        .rajdhani { font-family: 'Rajdhani', sans-serif; }
+        .space-grotesk { font-family: 'Space Grotesk', sans-serif; }
+        .jetbrains { font-family: 'JetBrains Mono', monospace; }
+        
+        .heading-sample {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #ec4899, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .subheading-sample {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #f472b6;
+        }
+        
+        .body-sample {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #cbd5e1;
+            margin-bottom: 0.5rem;
+        }
+        
+        .button-sample {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, #ec4899, #8b5cf6);
+            color: white;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            margin-top: 0.5rem;
+        }
+        
+        .category-title {
+            font-size: 2rem;
+            font-weight: 700;
+            text-align: center;
+            margin: 3rem 0 2rem 0;
+            color: #60a5fa;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 style="font-size: 3rem; font-weight: 900; margin-bottom: 1rem; background: linear-gradient(135deg, #ec4899, #60a5fa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                Battle of Bytes Font Preview
+            </h1>
+            <p style="font-size: 1.25rem; color: #cbd5e1;">
+                Choose the perfect font for your auction website
+            </p>
+        </div>
+
+        <h2 class="category-title">🎯 Modern & Clean Fonts</h2>
+
+        <!-- Inter (Current) -->
+        <div class="font-section">
+            <div class="font-name inter">Inter (Current Font)</div>
+            <div class="font-samples inter">
+                <div class="sample">
+                    <div class="sample-label">Main Heading</div>
+                    <div class="heading-sample">Battle of Bytes Auction</div>
+                </div>
+                <div class="sample">
+                    <div class="sample-label">Subheading</div>
+                    <div class="subheading-sample">Code Commanders vs Data Mavericks</div>
+                </div>
+                <div class="sample">
+                    <div class="sample-label">Body Text</div>
+                    <div class="body-sample">Join the ultimate coding competition where teams bid for the best developers. Experience real-time auctions, strategic team building, and intense programming battles.</div>
+                </div>
+                <div class="sample">
+                    <div class="sample-label">Button</div>
+                    <div class="button-sample">Vote for Team</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Poppins -->
+        <div class="font-section">
+            <div class="font-name poppins">Poppins</div>
+            <div class="font-samples poppins">
+                <div class="sample">
+                    <div class="sample-label">Main Heading</div>
+                    <div class="heading-sample">Battle of Bytes Auction</div>
+                </div>
+                <div class="sample">
+                    <div class="sample-label">Subheading</div>
+                    <div class="subheading-sample">Code Commanders vs Data Mavericks</div>
+                </div>
+                <div class="sample">
+                    <div class="sample-label">Body Text</div>
+                    <div class="body-sample">Join the ultimate coding competition where teams bid for the best developers. Experience real-time auctions, strategic team building, and intense programming battles.</div>
+                </div>
+                <div class="sample">
+                    <div class="sample-label">Button</div>
+                    <div class="button-sample">Vote for Team</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Montserrat -->
+        <div class="font-section">
+            <div class="font-name montserrat">Montserrat</div>
+            <div class="font-samples montserrat">
+                <div class="sample">
+                    <div class="sample-label">Main Heading</div>
+                    <div class="heading-sample">Battle of Bytes Auction</div>
+                </div>
+                <div class="sample">
+                    <div class="sample-label">Subheading</div>
+                    <div class="subheading-sample">Code Commanders vs Data Mavericks</div>
+                </div>
+                <div class="sample">
+                    <div class="sample-label">Body Text</div>
+                    <div class="body-sample">Join the ultimate coding competition where teams bid for the best developers. Experience real-time auctions, strategic team building, and intense programming battles.</div>
+                </div>
+                <div class="sample">
+                    <div class="sample-label">Button</div>
+                    <div class="button-sample">Vote for Team</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Roboto -->
+        <div class="font-section">
+            <div class="font-name roboto">Roboto</div>
+            <div class="font-samples roboto">
+                <div class="sample">
+                    <div class="sample-label">Main Heading</div>
+                    <div class="heading-sample">Battle of Bytes Auction</div>
+                </div>
+                <div class="sample">
+                    <div class="sample-label">Subheading</div>
+                    <div class="subheading-sample">Code Commanders vs Data Mavericks</div>
+                </div>
+                <div class="sample">
+                    <div class="sample-label">Body Text</div>
+                    <div class="body-sample">Join the ultimate coding competition where teams bid for the best developers. Experience real-time auctions, strategic team building, and intense programming battles.</div>
+                </div>
+                <div class="sample">
+                    <div class="sample-label">Button</div>
+                    <div class="button-sample">Vote for Team</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Open Sans -->
+        <div class="font-section">
+            <div class="font-name open-sans">Open Sans</div>
+            <div class="font-samples open-sans">
+                <div class="sample">
+                    <div class="sample-label">Main Heading</div>
+                    <div class="heading-sample">Battle of Bytes Auction</div>
+                </div>
+                <div class="sample">
+                    <div class="sample-label">Subheading</div>
+                    <div class="subheading-sample">Code Commanders vs Data Mavericks</div>
+                </div>
+                <div class="sample">
+                    <div class="sample-label">Body Text</div>
+                    <div class="body-sample">Join the ultimate coding competition where teams bid for the best developers. Experience real-time auctions, strategic team building, and intense programming battles.</div>
+                </div>
+                <div class="sample">
+                    <div class="sample-label">Button</div>
+                    <div class="button-sample">Vote for Team</div>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="category-title">🚀 Futuristic & Gaming Fonts</h2>
+
+        <!-- Orbitron -->
+        <div class="font-section">
+            <div class="font-name orbitron">Orbitron</div>
+            <div class="font-samples orbitron">
+                <div class="sample">
+                    <div class="sample-label">Main Heading</div>
+                    <div class="heading-sample">Battle of Bytes Auction</div>
+                </div>
+                <div class="sample">
+                    <div class="sample-label">Subheading</div>
+                    <div class="subheading-sample">Code Commanders vs Data Mavericks</div>
+                </div>
+                <div class="sample">
+                    <div class="sample-label">Body Text</div>
+                    <div class="body-sample">Join the ultimate coding competition where teams bid for the best developers. Experience real-time auctions, strategic team building, and intense programming battles.</div>
+                </div>
+                <div class="sample">
+                    <div class="sample-label">Button</div>
+                    <div class="button-sample">Vote for Team</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Exo 2 -->
+        <div class="font-section">
+            <div class="font-name exo">Exo 2</div>
+            <div class="font-samples exo">
+                <div class="sample">
+                    <div class="sample-label">Main Heading</div>
+                    <div class="heading-sample">Battle of Bytes Auction</div>
+                </div>
+                <div class="sample">
+                    <div class="sample-label">Subheading</div>
+                    <div class="subheading-sample">Code Commanders vs Data Mavericks</div>
+                </div>
+                <div class="sample">
+                    <div class="sample-label">Body Text</div>
+                    <div class="body-sample">Join the ultimate coding competition where teams bid for the best developers. Experience real-time auctions, strategic team building, and intense programming battles.</div>
+                </div>
+                <div class="sample">
+                    <div class="sample-label">Button</div>
+                    <div class="button-sample">Vote for Team</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rajdhani -->
+        <div class="font-section">
+            <div class="font-name rajdhani">Rajdhani</div>
+            <div class="font-samples rajdhani">
+                <div class="sample">
+                    <div class="sample-label">Main Heading</div>
+                    <div class="heading-sample">Battle of Bytes Auction</div>
+                </div>
+                <div class="sample">
+                    <div class="sample-label">Subheading</div>
+                    <div class="subheading-sample">Code Commanders vs Data Mavericks</div>
+                </div>
+                <div class="sample">
+                    <div class="sample-label">Body Text</div>
+                    <div class="body-sample">Join the ultimate coding competition where teams bid for the best developers. Experience real-time auctions, strategic team building, and intense programming battles.</div>
+                </div>
+                <div class="sample">
+                    <div class="sample-label">Button</div>
+                    <div class="button-sample">Vote for Team</div>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="category-title">✨ Unique & Stylish Fonts</h2>
+
+        <!-- Space Grotesk -->
+        <div class="font-section">
+            <div class="font-name space-grotesk">Space Grotesk</div>
+            <div class="font-samples space-grotesk">
+                <div class="sample">
+                    <div class="sample-label">Main Heading</div>
+                    <div class="heading-sample">Battle of Bytes Auction</div>
+                </div>
+                <div class="sample">
+                    <div class="sample-label">Subheading</div>
+                    <div class="subheading-sample">Code Commanders vs Data Mavericks</div>
+                </div>
+                <div class="sample">
+                    <div class="sample-label">Body Text</div>
+                    <div class="body-sample">Join the ultimate coding competition where teams bid for the best developers. Experience real-time auctions, strategic team building, and intense programming battles.</div>
+                </div>
+                <div class="sample">
+                    <div class="sample-label">Button</div>
+                    <div class="button-sample">Vote for Team</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- JetBrains Mono -->
+        <div class="font-section">
+            <div class="font-name jetbrains">JetBrains Mono (Monospace)</div>
+            <div class="font-samples jetbrains">
+                <div class="sample">
+                    <div class="sample-label">Main Heading</div>
+                    <div class="heading-sample">Battle of Bytes Auction</div>
+                </div>
+                <div class="sample">
+                    <div class="sample-label">Subheading</div>
+                    <div class="subheading-sample">Code Commanders vs Data Mavericks</div>
+                </div>
+                <div class="sample">
+                    <div class="sample-label">Body Text</div>
+                    <div class="body-sample">Join the ultimate coding competition where teams bid for the best developers. Experience real-time auctions, strategic team building, and intense programming battles.</div>
+                </div>
+                <div class="sample">
+                    <div class="sample-label">Button</div>
+                    <div class="button-sample">Vote for Team</div>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin: 3rem 0; padding: 2rem; background: rgba(255, 255, 255, 0.08); border-radius: 12px;">
+            <h3 style="color: #ec4899; margin-bottom: 1rem;">Ready to choose?</h3>
+            <p style="color: #cbd5e1; margin-bottom: 1rem;">Tell me which font you prefer and I'll update your website!</p>
+            <p style="font-size: 0.875rem; color: #94a3b8;">You can access this preview at: <code style="background: rgba(255,255,255,0.1); padding: 0.25rem 0.5rem; border-radius: 4px;">localhost:3000/font-preview.html</code></p>
+        </div>
+    </div>
+</body>
+</html>

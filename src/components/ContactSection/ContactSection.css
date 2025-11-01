@@ -1,0 +1,544 @@
+/* ===================================
+   CONTACT SECTION STYLES
+   =================================== */
+
+.contact-section {
+  background-color: var(--bg-primary);
+}
+
+.contact-content {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-12);
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .contact-content {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-16);
+  }
+}
+
+/* Student Coordinators Full Width Section */
+.student-coordinators-section {
+  grid-column: 1 / -1;
+  margin-top: var(--space-8);
+}
+
+/* ===================================
+   CONTACT FORM STYLES
+   =================================== */
+
+.contact-form-section {
+  background-color: var(--bg-card);
+  padding: var(--space-8);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-lg);
+  position: relative;
+}
+
+.contact-form-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--highlight-color), var(--accent-color));
+  border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
+}
+
+.form-header {
+  text-align: center;
+  margin-bottom: var(--space-8);
+}
+
+.form-header h3 {
+  color: var(--text-primary);
+  margin-bottom: var(--space-3);
+  font-size: var(--font-size-2xl);
+}
+
+.form-header p {
+  color: var(--text-secondary);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-relaxed);
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+@media (min-width: 640px) {
+  .form-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.form-group label {
+  color: var(--text-primary);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-sm);
+}
+
+.form-input,
+.form-textarea {
+  padding: var(--space-4);
+  border: 2px solid var(--bg-secondary);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-base);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: all var(--transition-fast);
+  font-family: inherit;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+  border-color: var(--highlight-color);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(233, 69, 96, 0.1);
+}
+
+.form-input.error,
+.form-textarea.error {
+  border-color: var(--error-color);
+}
+
+.form-input.error:focus,
+.form-textarea.error:focus {
+  box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.error-message {
+  color: var(--error-color);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  margin-top: var(--space-1);
+}
+
+.submit-btn {
+  background: linear-gradient(135deg, var(--highlight-color), var(--accent-color));
+  color: var(--white);
+  padding: var(--space-4) var(--space-8);
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 56px;
+}
+
+.submit-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.submit-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.btn-icon {
+  font-size: var(--font-size-xl);
+}
+
+/* ===================================
+   CONTACT INFO STYLES
+   =================================== */
+
+.contact-info-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.info-group {
+  background-color: var(--bg-card);
+  padding: var(--space-6);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--bg-secondary);
+}
+
+.info-group h3 {
+  color: var(--text-primary);
+  margin-bottom: var(--space-6);
+  font-size: var(--font-size-xl);
+  text-align: center;
+  position: relative;
+}
+
+.info-group h3::after {
+  content: '';
+  position: absolute;
+  bottom: -var(--space-3);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--highlight-color), var(--accent-color));
+  border-radius: var(--radius-full);
+}
+
+/* Coordinator Cards */
+.coordinators-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* Student Coordinators - Horizontal Layout */
+.student-coordinators-section .coordinators-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-4);
+  justify-content: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+  .student-coordinators-section .coordinators-list {
+    grid-template-columns: 1fr;
+    max-width: 400px;
+  }
+}
+
+.coordinator-card {
+  display: flex;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  background-color: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  transition: all var(--transition-fast);
+}
+
+.coordinator-card:hover {
+  background-color: rgba(233, 69, 96, 0.05);
+  transform: translateY(-2px);
+}
+
+.coordinator-image,
+.faculty-image {
+  flex-shrink: 0;
+}
+
+.coordinator-image img,
+.faculty-image img {
+  width: 60px;
+  height: 60px;
+  border-radius: var(--radius-lg);
+  object-fit: cover;
+  border: 2px solid var(--highlight-color);
+}
+
+.coordinator-placeholder,
+.faculty-placeholder {
+  width: 60px;
+  height: 60px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--primary-color), var(--highlight-color));
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-base);
+  border: 2px solid var(--highlight-color);
+}
+
+.coordinator-info,
+.faculty-info {
+  flex: 1;
+}
+
+.coordinator-info h4,
+.faculty-info h4 {
+  color: var(--text-primary);
+  margin-bottom: var(--space-1);
+  font-size: var(--font-size-base);
+}
+
+.coordinator-role,
+.faculty-role {
+  color: var(--highlight-color);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-sm);
+  margin-bottom: var(--space-2);
+}
+
+.coordinator-description,
+.faculty-description {
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
+  margin-bottom: var(--space-2);
+}
+
+.faculty-department {
+  color: var(--accent-color);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-sm);
+  margin-bottom: var(--space-2);
+}
+
+.coordinator-email,
+.faculty-email {
+  color: var(--highlight-color);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.coordinator-email:hover,
+.faculty-email:hover {
+  color: var(--accent-color);
+  text-decoration: underline;
+}
+
+/* Faculty Card */
+.faculty-card {
+  display: flex;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  background-color: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  transition: all var(--transition-fast);
+}
+
+.faculty-card:hover {
+  background-color: rgba(233, 69, 96, 0.05);
+  transform: translateY(-2px);
+}
+
+/* Special Faculty */
+.special-faculty-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.special-faculty-card {
+  display: flex;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  background-color: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  transition: all var(--transition-fast);
+}
+
+.special-faculty-card:hover {
+  background-color: rgba(233, 69, 96, 0.05);
+  transform: translateY(-2px);
+}
+
+/* ===================================
+   RESPONSIVE ADJUSTMENTS
+   =================================== */
+
+/* Student Coordinator Cards - Compact Design */
+.student-coordinators-section .coordinator-card {
+  flex-direction: column;
+  text-align: center;
+  padding: var(--space-5);
+  min-height: 200px;
+  justify-content: center;
+}
+
+.student-coordinators-section .coordinator-image {
+  align-self: center;
+  margin-bottom: var(--space-2);
+}
+
+.student-coordinators-section .coordinator-placeholder {
+  width: 50px;
+  height: 50px;
+  font-size: var(--font-size-lg);
+}
+
+.student-coordinators-section .coordinator-info h4 {
+  font-size: var(--font-size-lg);
+  margin-bottom: var(--space-2);
+}
+
+.student-coordinators-section .coordinator-role {
+  font-size: var(--font-size-xs);
+  margin-bottom: var(--space-3);
+}
+
+.student-coordinators-section .coordinator-description {
+  font-size: var(--font-size-xs);
+  margin-bottom: var(--space-3);
+  line-height: var(--line-height-tight);
+}
+
+.student-coordinators-section .coordinator-email {
+  font-size: var(--font-size-xs);
+}
+
+@media (max-width: 768px) {
+  .contact-form-section {
+    padding: var(--space-6);
+  }
+  
+  .form-header h3 {
+    font-size: var(--font-size-xl);
+  }
+  
+  .coordinator-card,
+  .faculty-card,
+  .special-faculty-card {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .coordinator-image,
+  .faculty-image {
+    align-self: center;
+  }
+  
+  .coordinator-image img,
+  .faculty-image img,
+  .coordinator-placeholder,
+  .faculty-placeholder {
+    width: 80px;
+    height: 80px;
+  }
+  
+  .info-group {
+    padding: var(--space-4);
+  }
+  
+  /* Override for student coordinators on mobile */
+  .student-coordinators-section .coordinator-card {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .submit-btn {
+    font-size: var(--font-size-base);
+    padding: var(--space-3) var(--space-6);
+  }
+  
+  .form-input,
+  .form-textarea {
+    padding: var(--space-3);
+  }
+}
+
+/* ===================================
+   ACCESSIBILITY ENHANCEMENTS
+   =================================== */
+
+.form-input:focus,
+.form-textarea:focus,
+.submit-btn:focus {
+  outline: 2px solid var(--highlight-color);
+  outline-offset: 2px;
+}
+
+.coordinator-email:focus,
+.faculty-email:focus {
+  outline: 2px solid var(--highlight-color);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .form-input,
+  .form-textarea {
+    border: 2px solid var(--text-primary);
+  }
+  
+  .coordinator-card,
+  .faculty-card,
+  .special-faculty-card {
+    border: 1px solid var(--text-secondary);
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .coordinator-card,
+  .faculty-card,
+  .special-faculty-card,
+  .submit-btn {
+    transition: none;
+  }
+  
+  .coordinator-card:hover,
+  .faculty-card:hover,
+  .special-faculty-card:hover,
+  .submit-btn:hover {
+    transform: none;
+  }
+}
+
+/* ===================================
+   LOADING STATES
+   =================================== */
+
+.loading-spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: var(--white);
+  animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ===================================
+   PRINT STYLES
+   =================================== */
+
+@media print {
+  .contact-form-section {
+    display: none;
+  }
+  
+  .contact-info-section {
+    break-inside: avoid;
+  }
+  
+  .coordinator-card,
+  .faculty-card,
+  .special-faculty-card {
+    break-inside: avoid;
+    margin-bottom: var(--space-4);
+  }
+}
